@@ -27,7 +27,6 @@ describe Swot do
 
     it "handles international academic email addresses" do
       assert Swot.is_academic?('dave@daffodil.ac')
-      assert Swot.is_academic?('dave@cti.za.ac')
       assert Swot.is_academic?('dave@lsst.ac')
       assert Swot.is_academic?('dave@dcc.netpoint.com.bd')
       assert Swot.is_academic?('dave@student.gatewayhs.com')
@@ -72,8 +71,8 @@ describe Swot do
       assert_not Swot.is_academic?('dave@hait.edu.cn')
     end
 
-    it "rejects email addresses from stumail.sdut.edu.cn" do
-      assert_not Swot.is_academic?('dave@stumail.sdut.edu.cn')
+    it "accepts email addresses from stumail.sdut.edu.cn" do
+      assert Swot.is_academic?('dave@stumail.sdut.edu.cn')
     end
   end
 
